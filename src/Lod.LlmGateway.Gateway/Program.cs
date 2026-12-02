@@ -11,6 +11,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddAzureKeyVault();
 builder.Services.AddConfiguredDataProtection(builder.Configuration, "lod-llm-gateway");
+builder.Services.AddConfiguredForwardedHeaders(builder.Configuration);
 
 builder.Services.Configure<Lod.LlmGateway.Gateway.Api.ApiKeyOptions>(builder.Configuration.GetSection("ApiKeys"));
 builder.Services.Configure<OpenAIChatCompletionOptions>(builder.Configuration.GetSection("OpenAIChatCompletions"));
@@ -86,6 +87,8 @@ builder.Services.AddOpenApi(options =>
 });
 
 WebApplication app = builder.Build();
+
+app.UseForwardedHeaders();
 
 app.UseExceptionHandler(exceptionApp =>
 {
